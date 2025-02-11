@@ -1,13 +1,15 @@
 {
-  "name": "fed24-api-prisma-boilerplate",
+  "name": "fed24-photoapp",
   "version": "1.0.0",
   "description": "",
   "main": "dist/server.js",
   "scripts": {
     "build": "env-cmd --silent bash scripts/build.sh",
     "build-app": "tsc",
-    "dev": "cross-env DEBUG=prisma-boilerplate:* nodemon server.ts",
-    "start": "node dist/server.js"
+    "dev": "cross-env DEBUG=prisma-photoapp:* nodemon server.ts",
+    "start": "node dist/server.js",
+    "lint": "eslint",
+    "tc": "type-coverage --detail --strict"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
@@ -16,6 +18,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@eslint/js": "^9.20.0",
     "@types/bcrypt": "^5.0.2",
     "@types/cookie-parser": "^1.4.8",
     "@types/cors": "^2.8.17",
@@ -25,10 +28,13 @@
     "@types/morgan": "^1.9.9",
     "@types/node": "^22.10.7",
     "env-cmd": "^10.1.0",
+    "eslint": "^9.20.0",
+    "globals": "^15.14.0",
     "nodemon": "^3.0.3",
     "prisma": "^5.8.1",
     "ts-node": "^10.9.2",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "typescript-eslint": "^8.24.0"
   },
   "dependencies": {
     "@prisma/client": "^5.8.1",
@@ -40,6 +46,7 @@
     "express": "^4.18.2",
     "express-validator": "^7.0.1",
     "jsonwebtoken": "^9.0.2",
-    "morgan": "^1.10.0"
+    "morgan": "^1.10.0",
+    "type-coverage": "^2.29.7"
   }
 }
