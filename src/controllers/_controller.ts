@@ -3,11 +3,9 @@
  */
 import Debug from "debug";
 import { Request, Response } from "express";
-import { handlePrismaError } from "../exceptions/prisma";
-import prisma from "../prisma";
 
 // Create a new debug instance
-const debug = Debug('prisma-boilerplate:I_AM_LAZY_AND_HAVE_NOT_CHANGED_THIS_😛');
+const debug = Debug('prisma-bookapp:controller');
 
 /**
  * Get all resources

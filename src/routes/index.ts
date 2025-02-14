@@ -3,6 +3,8 @@
  */
 import express from "express";
 import resourceRouter from "./_router";
+import { registerUserRules } from "../validations/user_rules";
+import { register } from "../controllers/user_controller";
 const router = express.Router();
 
 /**
@@ -15,9 +17,18 @@ router.get("/", (_req, res) => {
 });
 
 /**
- * [EXAMPLE] /resource
+ * Resource routes
  */
-// router.use('/resource', resourceRouter);
+router.use('/album', resourceRouter);
+router.use('/photo', resourceRouter);
+router.use('/profile', resourceRouter);
+
+/** 
+ * Register a user
+ * POST /register
+ */
+
+router.post("/register", registerUserRules, register)
 
 /**
  * Catch-all route handler
