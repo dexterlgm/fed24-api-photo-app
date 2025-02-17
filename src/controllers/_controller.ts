@@ -5,7 +5,7 @@ import Debug from "debug";
 import { Request, Response } from "express";
 
 // Create a new debug instance
-const debug = Debug('prisma-bookapp:controller');
+const debug = Debug('prisma-photoapp:controller');
 
 /**
  * Get all resources

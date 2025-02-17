@@ -5,6 +5,10 @@ import express from "express";
 import resourceRouter from "./_router";
 import { registerUserRules } from "../validations/user_rules";
 import { register } from "../controllers/user_controller";
+import { basic } from "../middlewares/auth/basic";
+import profileRouter from "./profile";
+
+
 const router = express.Router();
 
 /**
@@ -21,7 +25,7 @@ router.get("/", (_req, res) => {
  */
 router.use('/album', resourceRouter);
 router.use('/photo', resourceRouter);
-router.use('/profile', resourceRouter);
+router.use('/profile', basic, profileRouter);
 
 /** 
  * Register a user
