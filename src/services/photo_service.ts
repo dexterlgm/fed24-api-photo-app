@@ -20,6 +20,22 @@ export const getUserPhotos = (userId: number) => {
 	});
 }
 
+// Get photo by ID
+export const getPhoto = (photoId: number, userId: number) => {
+	return prisma.photo.findUniqueOrThrow({
+		where: {
+			id: photoId,
+			userId: userId,
+		},
+		select: {
+			id:	true,
+			title: true,
+			url: true,
+			comment: true,
+		},
+	});
+}
+
 // Create a photo
 export const createPhoto = async (data: CreatePhotoData) => {
 	return prisma.photo.create({

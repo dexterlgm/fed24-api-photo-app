@@ -1,6 +1,6 @@
 import express from "express";
 import { createPhotoRules } from "../validations/photo_rules";
-import { index, store } from "../controllers/photo_controller";
+import { index, show, store } from "../controllers/photo_controller";
 
 // Photo router
 const router = express.Router();
@@ -16,5 +16,12 @@ router.post("/", createPhotoRules, store);
  * List the user's photos
  */
 router.get("/", index);
+
+/**
+ * GET /photos/:photoId
+ * Get a photo
+ */
+router.get("/:photoId", show);
+
 
 export default router;
