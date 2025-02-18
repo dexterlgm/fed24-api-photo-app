@@ -3,7 +3,7 @@
  */
 
 import prisma from "../prisma";
-import { CreatePhotoData } from "../types/photo_types";
+import { CreatePhotoData, UpdatePhotoData } from "../types/photo_types";
 
 // Get a users photos
 export const getUserPhotos = (userId: number) => {
@@ -39,6 +39,17 @@ export const getPhoto = (photoId: number, userId: number) => {
 // Create a photo
 export const createPhoto = async (data: CreatePhotoData) => {
 	return prisma.photo.create({
+		data,
+	});
+}
+
+// Update a photo
+export const updatePhoto = async (photoId: number, userId: number, data: UpdatePhotoData) => {
+	return prisma.photo.update({
+		where: {
+			id: photoId,
+			userId: userId,
+		},
 		data,
 	});
 }

@@ -8,4 +8,6 @@ export type PhotoId = Pick<Photo, "id">;
 
 export type CreatePhotoData = Omit<Photo, "id">;
 
+export type UpdatePhotoData = Partial<CreatePhotoData>
+
 export type GetPhotosRes = Omit<Photo, "userId">;
