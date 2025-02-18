@@ -3,17 +3,37 @@
  */
 
 import { Debug } from "@prisma/client/runtime/library";
-import { createPhoto } from "../services/photo_service";
+import { createPhoto, getUserPhotos } from "../services/photo_service";
 import { handlePrismaError } from "../exceptions/prisma";
 import { CreatePhotoData } from "../types/photo_types";
 import { Request, Response } from "express";
+import { TypedRequestBody } from "../types/Request_types";
 
 // Debug
 const debug = Debug("prisma-photoapp:photo_controller");
 
+// Get all photos
+export const index = async (req: TypedRequestBody< never >, res: Response) => {
+	try {
+		// Check that user is attached to request
+		if(!req.user){
+			throw new Error("User missing from request");
+		}
+
+		const photos = await getUserPhotos(req.user.id);
+
+		res.send({ status: "success", data: photos });
+	} catch(err) {
+		debug("Error when trying to get user's books: %O", err);
+		const { status_code, body } = handlePrismaError(err);
+		res.status(status_code).send(body);
+	}
+}
+
+// Create a new photo
 export const store = async (req: Request, res: Response) => {
 	try {
-		// Check that user it attached to request
+		// Check that user is attached to request
 		if(!req.user){
 			throw new Error("User missing from request");
 		}
