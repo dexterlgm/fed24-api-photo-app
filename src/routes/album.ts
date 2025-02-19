@@ -1,6 +1,6 @@
 import express from "express";
 import { createAlbumRules } from "../validations/album_rules";
-import { store } from "../controllers/album_controller";
+import { index, store } from "../controllers/album_controller";
 
 // Album router
 const router = express.Router();
@@ -15,7 +15,7 @@ router.post("/", createAlbumRules, store);
  * GET /albums
  * List the user's albums
  */
-// router.get("/", index);
+router.get("/", index);
 
 /**
  * GET /albums/:albumId
