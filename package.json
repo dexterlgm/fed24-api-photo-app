@@ -9,7 +9,8 @@
     "dev": "cross-env DEBUG=prisma-photoapp:* nodemon server.ts",
     "start": "node dist/server.js",
     "lint": "eslint",
-    "tc": "type-coverage --at-least 100 --detail"
+    "tc": "type-coverage --at-least 100 --detail",
+    "tsc": "tsc --noEmit"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"

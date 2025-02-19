@@ -6,8 +6,9 @@ import { Debug } from "@prisma/client/runtime/library";
 import { matchedData, validationResult } from "express-validator";
 import { Request, Response } from "express";
 import { CreateAlbumData, UpdateAlbumData } from "../types/album_types";
-import { createAlbum, getAlbum, getUserAlbums, updateAlbum } from "../services/album_service";
+import { addPhotoToAlbum, createAlbum, getAlbum, getUserAlbums, updateAlbum } from "../services/album_service";
 import { handlePrismaError } from "../exceptions/prisma";
+import { PhotoId } from "../types/photo_types";
 
 // Debug
 const debug = Debug("prisma-photoapp:album_controller");
@@ -44,8 +45,8 @@ export const show = async (req: Request, res: Response) => {
             throw new Error("User missing from request");
         }
         
-        const book = await getAlbum(albumId, req.user.id);
-        res.send({ status: "success", data: book });
+        const photo = await getAlbum(albumId, req.user.id);
+        res.send({ status: "success", data: photo });
 
     } catch (err) {
         debug("Error when trying to get album by id %O", err);
@@ -53,7 +54,6 @@ export const show = async (req: Request, res: Response) => {
         res.status(status_code).send(body);
     }
 }
-
 
 // Create a new album
 export const store = async (req: Request, res: Response) => {
@@ -122,4 +122,40 @@ export const update = async (req: Request, res: Response) => {
         const { status_code, body } = handlePrismaError(err);
         res.status(status_code).send(body);
     }
+}
+
+// Add a photo to an album
+export const addPhoto = async (req: Request, res: Response) => {
+	const albumId = Number(req.params.albumId);
+	if (!albumId) {
+		res.status(400).send({ status: "fail", data: { message: "That is not a valid ID" }});
+		return;
+	}
+
+    const validationErrors = validationResult(req);
+    if (!validationErrors.isEmpty()) {
+        res.status(400).send({
+            status: "fail",
+            data: validationErrors.array(),
+        });
+        return;
+    }
+
+    // Check that user is attached to request
+    if(!req.user){
+        throw new Error("User missing from request");
+    }
+
+    const photoId: PhotoId = matchedData(req);
+
+	try {
+		const hejhej = await addPhotoToAlbum(albumId, photoId);
+        debug(hejhej);
+		res.status(201).send({ status: "success", data: null });
+
+	} catch (err) {
+		debug("Error when trying to add Photo to Album %O", err);
+		const { status_code, body } = handlePrismaError(err);
+		res.status(status_code).send(body);
+	}
 }

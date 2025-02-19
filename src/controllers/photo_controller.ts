@@ -25,13 +25,13 @@ export const index = async (req: TypedRequestBody< never >, res: Response) => {
 
 		res.send({ status: "success", data: photos });
 	} catch(err) {
-		debug("Error when trying to get user's books: %O", err);
+		debug("Error when trying to get user's photos: %O", err);
 		const { status_code, body } = handlePrismaError(err);
 		res.status(status_code).send(body);
 	}
 }
 
-// Get a single book
+// Get a single photo
 export const show = async (req: TypedRequestParams<{ photoId: number }>, res: Response) => {
 	const photoId = Number(req.params.photoId);
 	if (!photoId) {
@@ -45,8 +45,8 @@ export const show = async (req: TypedRequestParams<{ photoId: number }>, res: Re
 			throw new Error("User missing from request");
 		}
 		
-		const book = await getPhoto(photoId, req.user.id);
-		res.send({ status: "success", data: book });
+		const photo = await getPhoto(photoId, req.user.id);
+		res.send({ status: "success", data: photo });
 
 	} catch (err) {
 		debug("Error when trying to get photo by id %O", err);
