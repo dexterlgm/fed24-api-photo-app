@@ -6,11 +6,11 @@ import { Debug } from "@prisma/client/runtime/library";
 import { matchedData, validationResult } from "express-validator";
 import { Request, Response } from "express";
 import { CreateAlbumData } from "../types/album_types";
-import { createAlbum, getUserAlbums } from "../services/album_service";
+import { createAlbum, getAlbum, getUserAlbums } from "../services/album_service";
 import { handlePrismaError } from "../exceptions/prisma";
 
 // Debug
-const debug = Debug("prisma-photoapp:photo_controller");
+const debug = Debug("prisma-photoapp:album_controller");
 
 // Get all albums
 export const index = async (req: Request, res: Response) => {
@@ -29,6 +29,31 @@ export const index = async (req: Request, res: Response) => {
         res.status(status_code).send(body);
     }
 }
+
+// Get a single album
+export const show = async (req: Request, res: Response) => {
+    const albumId = Number(req.params.albumId);
+    if (!albumId) {
+        res.status(400).send({ status: "fail", data: { message: "Invalid ID" }});
+        return;
+    }
+
+    try {
+        // Check that user is attached to request
+        if(!req.user){
+            throw new Error("User missing from request");
+        }
+        
+        const book = await getAlbum(albumId, req.user.id);
+        res.send({ status: "success", data: book });
+
+    } catch (err) {
+        debug("Error when trying to get album by id %O", err);
+        const { status_code, body } = handlePrismaError(err);
+        res.status(status_code).send(body);
+    }
+}
+
 
 // Create a new album
 export const store = async (req: Request, res: Response) => {
