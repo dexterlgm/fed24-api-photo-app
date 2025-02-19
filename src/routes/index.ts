@@ -2,13 +2,12 @@
  * Main application routes
  */
 import express from "express";
-import resourceRouter from "./_router";
 import { registerUserRules } from "../validations/user_rules";
 import { register } from "../controllers/user_controller";
 import { basic } from "../middlewares/auth/basic";
 import profileRouter from "./profile";
 import photoRouter from "./photo";
-
+import albumRouter from "./album"
 
 const router = express.Router();
 
@@ -24,7 +23,7 @@ router.get("/", (_req, res) => {
 /**
  * Resource routes
  */
-router.use('/albums', resourceRouter);
+router.use('/albums', basic, albumRouter);
 router.use('/photos', basic, photoRouter);
 router.use('/profile', basic, profileRouter);
 

@@ -1,0 +1,47 @@
+/** 
+ * Album controller
+*/
+
+import { Debug } from "@prisma/client/runtime/library";
+import { matchedData, validationResult } from "express-validator";
+import { Request, Response } from "express";
+import { CreateAlbumData } from "../types/album_types";
+import { createAlbum } from "../services/album_service";
+import { handlePrismaError } from "../exceptions/prisma";
+
+// Debug
+const debug = Debug("prisma-photoapp:photo_controller");
+
+// Create a new album
+export const store = async (req: Request, res: Response) => {
+	const validationErrors = validationResult(req);
+	if (!validationErrors.isEmpty()) {
+		res.status(400).send({
+			status: "fail",
+			data: validationErrors.array(),
+		});
+		return;
+	}
+
+	// Check that user is attached to request
+	if(!req.user){
+		throw new Error("User missing from request");
+	}
+
+	const validatedData: CreateAlbumData = matchedData(req);
+
+	const albumData: CreateAlbumData = {
+		title: validatedData.title,
+		userId: req.user.id,
+	}
+
+	try {
+		const album = await createAlbum(albumData);
+		res.status(201).send({ status: "success", data: album });
+
+	} catch (err) {
+		debug("Error when trying to create an Album: %O", err);
+		const { status_code, body } = handlePrismaError(err);
+		res.status(status_code).send(body);
+	}
+}
