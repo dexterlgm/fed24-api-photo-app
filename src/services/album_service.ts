@@ -46,6 +46,9 @@ export const getAlbum = (albumId: number, userId: number) => {
 			id: albumId,
 			userId: userId,
 		},
+		include: {
+			photos: true,
+		}
 	});
 }
 
